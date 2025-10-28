@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${user.id != null} ? 'Editar Usuario' : 'Nuevo Usuario'"></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .card {
+            background: #fff;
+            color: #333;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            padding: 2rem;
+            max-width: 450px;
+            width: 100%;
+        }
+        .btn-primary {
+            background-color: #764ba2;
+            border: none;
+        }
+        .btn-primary:hover {
+            background-color: #5e3a86;
+        }
+    </style>
+</head>
+<body>
+
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<div class="card">
+    <h3 class="text-center mb-3" th:text="${user.id != null} ? 'Editar Usuario' : 'Nuevo Usuario'"></h3>
+
+    <form th:action="@{/admin/users}" method="post">
+        <input type="hidden" name="id" th:if="${user.id != null}" th:value="${user.id}" />
+
+        <div class="mb-3">
+            <label for="username" class="form-label">Nombre de usuario</label>
+            <input type="text" name="username" class="form-control" id="username"
+                   th:value="${user.username}" placeholder="Ej: admin" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="password" class="form-label">Contraseña</label>
+            <input type="password" name="password" class="form-control" id="password"
+                   placeholder="Dejar vacío para no cambiar">
+        </div>
+
+        <div class="mb-3">
+            <label for="role" class="form-label">Rol</label>
+            <select name="role" id="role" class="form-select" required>
+                <option th:each="r : ${roles}"
+                        th:value="${r.name}"
+                        th:text="${r.name}"
+                        th:selected="${user.roles != null} ? ${user.roles.contains(r)} : false">
+                </option>
+            </select>
+        </div>
+
+        <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" name="enabled" id="enabled" th:value="true"
+                   th:checked="${user.enabled}">
+            <label class="form-check-label" for="enabled">Activo</label>
+        </div>
+
+        <div class="text-center">
+            <button type="submit" class="btn btn-primary px-4">Guardar</button>
+            <a th:href="@{/admin/users}" class="btn btn-secondary px-4">Cancelar</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>
+
